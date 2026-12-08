@@ -16,7 +16,7 @@ WORKDIR /app
 ENV JAVA_HOME=/jre
 ENV JAVA_OPTS="-XX:+UseG1GC -XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -XshowSettings:vm -XX:+PrintCommandLineFlags"
 ENV PATH="$PATH:$JAVA_HOME/bin"
-RUN apk update && apk add ca-certificates openssl
+RUN apk upgrade --no-cache && apk add --no-cache ca-certificates openssl
 COPY --from=build-jre /tmp/jre/slim $JAVA_HOME
 COPY target/scala-3.3.1/ferload.jar .
 EXPOSE 9090
